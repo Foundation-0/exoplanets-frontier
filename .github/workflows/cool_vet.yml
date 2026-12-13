@@ -15,17 +15,20 @@ permissions:
 jobs:
   cool_vet:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install uv and scientific stack
         uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
       - name: Execute S1-S108 transit-shape, ephemeris, and WCS vetting on coolest Platinum/Gold worlds
         env:
           PYTHONUNBUFFERED: "1"
+          COOL_VET_MAX_TARGETS: ${{ github.ref == 'refs/heads/main' && '14' || '3' }}
         run: |
           rm -rf .venv
           uv venv .venv
@@ -35,6 +38,7 @@ jobs:
           test -f results/cool_platinum_vetted.csv
 
       - name: Commit verified cool survivors, updated queues, plots, and SHA-256 certificates
+        if: github.ref == 'refs/heads/main'
         run: |
           rm -rf .venv
           git config user.name "orda-aska"

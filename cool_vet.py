@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-""Vet the coolest purified Platinum/Gold candidates across TESS Sectors 1-108 and publish survivors."""
+"""Vet the coolest purified Platinum/Gold candidates across TESS Sectors 1-108 and publish survivors."""
 from __future__ import annotations
-import hashlib, json, time
+import hashlib, json, os, time
 from pathlib import Path
 import pandas as pd
 from cool_core import vet_cool_candidate
@@ -10,9 +10,13 @@ MANDATORY_TICS = [399695544, 409696823, 224279805]
 
 
 def select_coolest_targets(df_plat: pd.DataFrame, max_n: int = 14) -> list[dict]:
+    if max_n < 1:
+        raise ValueError(f"max_n must be >= 1, got {max_n}")
     df_s = df_plat.sort_values(["Teq_K", "priority_score"], ascending=[True, False]).reset_index(drop=True)
     picked, seen = [], set()
     for tid in MANDATORY_TICS:
+        if len(picked) >= max_n:
+            break
         sub = df_s[df_s["tic"] == tid]
         if not sub.empty:
             r = sub.iloc[0].to_dict()
@@ -30,15 +34,27 @@ def select_coolest_targets(df_plat: pd.DataFrame, max_n: int = 14) -> list[dict]
     return picked
 
 
-def main(out_dir: Path = Path("results")):
+def _resolve_max_targets(max_n: int | None) -> int:
+    if max_n is not None:
+        val = int(max_n)
+    else:
+        raw = os.environ.get("COOL_VET_MAX_TARGETS", "").strip()
+        val = int(raw) if raw else 14
+    if val < 1:
+        raise ValueError(f"COOL_VET_MAX_TARGETS must be >= 1, got {val}")
+    return val
+
+
+def main(out_dir: Path = Path("results"), max_n: int | None = None):
     t0 = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
     fig_d = out_dir / "figures"
     fig_d.mkdir(exist_ok=True)
     plat_p = out_dir / "platinum_followup_targets.csv"
-    assert plat_p.exists(), "results/platinum_followup_targets.csv missing"
+    if not plat_p.exists():
+        raise FileNotFoundError("results/platinum_followup_targets.csv missing")
     df_plat = pd.read_csv(plat_p)
-    targets = select_coolest_targets(df_plat, max_n=14)
+    targets = select_coolest_targets(df_plat, max_n=_resolve_max_targets(max_n))
     rows = [vet_cool_candidate(r, fig_d) for r in targets]
     pd.DataFrame(rows).to_csv(out_dir / "cool_platinum_vetted.csv", index=False)
     surv = [r for r in rows if r["survived"]]
@@ -89,7 +105,7 @@ def main(out_dir: Path = Path("results")):
         "",
     ] + _tb(surv) + [
         "",
-        "## 2. Full Audit Ledger of All 14 Coolest Platinum & Gold Candidates",
+        f"## 2. Full Audit Ledger of All {len(rows)} Coolest Platinum & Gold Candidates",
         "",
     ] + _tb(rows)
     (out_dir / "COOL_SURVIVORS_REPORT.md").write_text("\n".join(md) + "\n")
@@ -111,5 +127,4 @@ def main(out_dir: Path = Path("results")):
     print(json.dumps({"el": el, "audited": len(rows), "survived": len(surv), "surv_tics": [r["tic"] for r in surv]}, indent=2))
 
 if __name__ == "__main__":
-    main()
     main()
