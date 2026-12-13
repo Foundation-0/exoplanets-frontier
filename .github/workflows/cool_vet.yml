@@ -28,7 +28,7 @@ jobs:
       - name: Execute S1-S108 transit-shape, ephemeris, and WCS vetting on coolest Platinum/Gold worlds
         env:
           PYTHONUNBUFFERED: "1"
-          COOL_VET_MAX_TARGETS: ${{ github.ref == 'refs/heads/main' && '14' || '2' }}
+          COOL_VET_MAX_TARGETS: ${{ github.ref == 'refs/heads/main' && '14' || '3' }}
         run: |
           rm -rf .venv
           uv venv .venv
