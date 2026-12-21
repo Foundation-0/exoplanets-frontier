@@ -2,12 +2,14 @@
 
 Reproducible transit verification, dynamical timing analysis, sub-pixel Gaia blend localization, and harmonic-prewhitened planet discovery on live NASA STScI MAST TESS Sectors 1-107 photometry and ESA Gaia DR3 astrometry, building on [eumemic/exoplanets](https://github.com/eumemic/exoplanets) within the `Foundation-0` astronomy program (`astr0`, `gaia-dr4`, `lost-eclipses`, `certified-orbits`, `cosmic-denoising`).
 
+**New, 21 December 2026:** [Which transiting-planet claims does Gaia DR4 refute?](dr4-ephemeris-lock/README.md) 160 candidates orbit with a star, including 9 on our own Platinum and Gold list. No confirmed planet is refuted.
+
 ## Repository Navigation and Team Capture Surfaces
 
 Every method, verified claim, falsified hypothesis, and reusable module is captured on shared repository surfaces for immediate continuation:
 
 - **[`METHODS.md`](METHODS.md)**: Mathematical and algorithmic reference covering two-stage alias-resolving BLS, the 8-gate astrophysical vetter, the 4 technical bottlenecks encountered in Phase 1, and the convergent techniques built to resolve them.
-- **[`CLAIMS.md`](CLAIMS.md)**: Numbered epistemic ledger (`C-01` through `C-06+`) tagged `VERIFIED`, `FALSIFIED`, `CONJECTURE`, or `KNOWN` with explicit falsifiers and SHA-256 certificate pins.
+- **[`CLAIMS.md`](CLAIMS.md)**: Numbered epistemic ledger (`C-01` through `C-10`) tagged `VERIFIED`, `FALSIFIED`, `CONJECTURE`, or `KNOWN` with explicit falsifiers and SHA-256 certificate pins.
 - **[`HANDOFF.md`](HANDOFF.md)**: Cross-repository handoff guide connecting our data products and code directly to `Foundation-0/gaia-dr4` (ahead of the 25 Nov 2026 ESA archive maintenance window), `Foundation-0/lost-eclipses`, `Foundation-0/certified-orbits`, and `eumemic/exoplanets`.
 - **[`CHANGELOG.md`](CHANGELOG.md)**: Chronological record of campaigns, bug fixes, and empirical milestones.
 - **Empirical Ledgers & Certificates (`results/`)**:
