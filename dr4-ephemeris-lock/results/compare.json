@@ -1,0 +1,141 @@
+{
+ "orbits_shared_with_DR4": 328,
+ "K_ratio_median": 0.976,
+ "K_ratio_16_84": [
+  0.865,
+  1.005
+ ],
+ "DR4_esinw_STAR": {
+  "with_orbit": 229,
+  "e_above_0.05": 152,
+  "negative": 60
+ },
+ "DR4_esinw_MIRROR_STAR": {
+  "with_orbit": 56,
+  "e_above_0.05": 52,
+  "negative": 48
+ },
+ "C08": {
+  "listed": 335,
+  "tested": 322,
+  "verdicts": {
+   "NO_STAR": 151,
+   "UNINFORMATIVE": 52,
+   "PLANET_MASS": 101,
+   "MIRROR_STAR": 8,
+   "NO_HOST_MASS": 6,
+   "STAR": 1,
+   "NOT_LOCKED": 3
+  },
+  "fail": [
+   {
+    "tic": "66628090",
+    "c08": "PLATINUM_SOLO_VERIFIED",
+    "verdict": "MIRROR_STAR",
+    "P": 10.505596,
+    "K": -29.55,
+    "S": -9.2145,
+    "m2": "0.42539"
+   },
+   {
+    "tic": "119285824",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "MIRROR_STAR",
+    "P": 17.712052,
+    "K": -14.648,
+    "S": -5.4262,
+    "m2": "0.17239"
+   },
+   {
+    "tic": "156374011",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "STAR",
+    "P": 2.869621,
+    "K": 23.18,
+    "S": 5.3731,
+    "m2": "0.12602"
+   },
+   {
+    "tic": "196601989",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "NOT_LOCKED",
+    "P": 23.830649,
+    "K": -20.063,
+    "S": -14.733,
+    "m2": "0.30873"
+   },
+   {
+    "tic": "218169245",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "NOT_LOCKED",
+    "P": 14.948259,
+    "K": -24.223,
+    "S": -24.941,
+    "m2": "0.36574"
+   },
+   {
+    "tic": "231281916",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "MIRROR_STAR",
+    "P": 29.517217,
+    "K": -17.027,
+    "S": -11.081,
+    "m2": "0.31777"
+   },
+   {
+    "tic": "242938063",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "MIRROR_STAR",
+    "P": 23.100486,
+    "K": -12.758,
+    "S": -5.3044,
+    "m2": "0.15709"
+   },
+   {
+    "tic": "339273980",
+    "c08": "PLATINUM_SOLO_VERIFIED",
+    "verdict": "MIRROR_STAR",
+    "P": 7.082469,
+    "K": -15.821,
+    "S": -14.063,
+    "m2": "0.15631"
+   },
+   {
+    "tic": "369987896",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "MIRROR_STAR",
+    "P": 16.560368,
+    "K": -25.88,
+    "S": -7.9618,
+    "m2": "0.30719"
+   },
+   {
+    "tic": "399549266",
+    "c08": "PLATINUM_SOLO_VERIFIED",
+    "verdict": "MIRROR_STAR",
+    "P": 17.041976,
+    "K": -16.011,
+    "S": -10.287,
+    "m2": "0.23327"
+   },
+   {
+    "tic": "409696823",
+    "c08": "PLATINUM_SOLO_VERIFIED",
+    "verdict": "MIRROR_STAR",
+    "P": 24.949846,
+    "K": -19.76,
+    "S": -27.227,
+    "m2": "0.26705"
+   },
+   {
+    "tic": "452780076",
+    "c08": "GOLD_LOW_BLEND",
+    "verdict": "NOT_LOCKED",
+    "P": 22.732735,
+    "K": 7.1528,
+    "S": 3.7588,
+    "m2": "0.093484"
+   }
+  ]
+ }
+}

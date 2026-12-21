@@ -2,6 +2,13 @@
 
 All notable campaigns, methodological innovations, falsifications, and repository milestones are logged chronologically below.
 
+## 2026-12-21: Gaia DR4 Velocities Against 10,072 Transit Claims (`dr4-ephemeris-lock/`)
+
+- Fitted DR4 epoch velocities at the known period and phase of every testable transit claim, under a protocol committed first. Found 160 candidates with a star-mass companion and no public doubt, and no refuted confirmed planet among 2,959.
+- **C-08 is partly falsified**: 9 of our 322 testable Platinum and Gold targets orbit with a star, including `TIC 409696823`. 252 pass.
+- 388 candidates have an eclipsing binary within 60 arcsec that matches period, phase and brightness (0.23 expected by chance).
+- Recorded misses: the first gates failed and were replaced; the secondary-eclipse test reached 88% against a bar of 90% (C-10).
+
 ## 2026-11-13: Phase 3 Unified Sectors 1-108 Run and Pre-Gaia-DR4 Catalog (`9266751`)
 
 - **Live TESS Sector 108 capture (`results/convergence_certificates.json`)**: Automatically indexed newly released STScI MAST Sector 108 (`s_max = 108`, `1,109.0 s` runtime in Run `#43343464806`) after replacing `Observations.get_product_list` with direct deterministic MAST product URIs (`converge_io.py`, `5652d80`).

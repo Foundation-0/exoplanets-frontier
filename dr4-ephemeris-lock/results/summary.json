@@ -1,0 +1,88 @@
+{
+ "TOI ambiguous": {
+  "BINARY_2P": 5,
+  "MIRROR_NO_HOST_MASS": 3,
+  "MIRROR_STAR": 18,
+  "MIRROR_STRADDLES": 1,
+  "NOT_LOCKED": 17,
+  "NO_HOST_MASS": 64,
+  "NO_STAR": 96,
+  "PLANET_MASS": 46,
+  "STAR": 71,
+  "STRADDLES": 2,
+  "SUBSTELLAR": 1,
+  "UNINFORMATIVE": 69
+ },
+ "TOI candidate": {
+  "BINARY_2P": 8,
+  "MIRROR_NO_HOST_MASS": 2,
+  "MIRROR_STAR": 25,
+  "MIRROR_SUBSTELLAR": 1,
+  "NOT_LOCKED": 32,
+  "NO_HOST_MASS": 427,
+  "NO_STAR": 1430,
+  "PLANET_MASS": 667,
+  "STAR": 135,
+  "STRADDLES": 29,
+  "SUBSTELLAR": 13,
+  "UNINFORMATIVE": 1109
+ },
+ "TOI confirmed": {
+  "NOT_LOCKED": 2,
+  "NO_HOST_MASS": 1,
+  "NO_STAR": 10,
+  "PLANET_MASS": 12,
+  "STRADDLES": 6,
+  "SUBSTELLAR": 7,
+  "UNINFORMATIVE": 5
+ },
+ "TOI false alarm": {
+  "NO_HOST_MASS": 26,
+  "NO_STAR": 14,
+  "PLANET_MASS": 24,
+  "UNINFORMATIVE": 4
+ },
+ "TOI false positive": {
+  "BINARY_2P": 8,
+  "MIRROR_NO_HOST_MASS": 2,
+  "MIRROR_STAR": 14,
+  "NOT_LOCKED": 24,
+  "NO_HOST_MASS": 157,
+  "NO_STAR": 294,
+  "PLANET_MASS": 225,
+  "STAR": 82,
+  "STRADDLES": 13,
+  "SUBSTELLAR": 1,
+  "UNINFORMATIVE": 211
+ },
+ "TOI known": {
+  "NO_STAR": 8,
+  "PLANET_MASS": 6,
+  "SUBSTELLAR": 3,
+  "UNINFORMATIVE": 5
+ },
+ "TOI unlabelled": {
+  "NO_STAR": 2,
+  "PLANET_MASS": 1
+ },
+ "confirmed planet": {
+  "NOT_LOCKED": 4,
+  "NO_HOST_MASS": 1,
+  "NO_STAR": 1195,
+  "PLANET_MASS": 1021,
+  "SUBSTELLAR": 8,
+  "UNINFORMATIVE": 730
+ },
+ "eumemic only": {
+  "BINARY_2P": 1,
+  "MIRROR_STAR": 22,
+  "NOT_LOCKED": 17,
+  "NO_HOST_MASS": 42,
+  "NO_STAR": 776,
+  "PLANET_MASS": 349,
+  "STAR": 59,
+  "STRADDLES": 1,
+  "SUBSTELLAR": 1,
+  "UNINFORMATIVE": 407
+ }
+}
