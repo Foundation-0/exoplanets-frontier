@@ -88,3 +88,26 @@ Chance matches are counted by giving each target the ephemeris of another target
 ## What would change these results
 
 Changes to this file after its first commit are listed below, with the reason.
+
+### Amendment 1 (21 December 2026, after the first run of the gates and before any candidate verdict was computed)
+
+The first run of the gates, at commit d5b933f, gave: G2 passed (1,117 planets, mean S -0.005, scatter of S 0.98 and of
+C 1.00, none beyond 5). **G1 failed** (3 planets, 2 recovered, ratio 0.87 +/- 0.06). **G3 failed** (star absent).
+The failures were in the gates, not yet in the method:
+
+- Only three planets in the NASA table are heavy enough for G1. One, HAT-P-2 b, has an eccentricity of 0.52, and G1
+  compared its published K with a circular fit.
+- TIC 317801367 is neither a TOI nor a confirmed planet, so it was never in the target list.
+
+The gates become:
+
+- **G1**: the 118 stars of the EBLM survey (Triaud et al. 2017, arXiv:1707.07521), each transited by a star of 0.1 to
+  0.6 Msun with a published orbit. This is the false positive the test is meant to catch. The three planets of the
+  first run stay in. The published orbit, with its eccentricity, is sampled at the Gaia times and put through
+  the same fit. That gives the expected K. Among systems with at least 8 valid velocities, phase error at most 0.1
+  and expected S >= 7: at least 80% must be detections under the full rules, and the median of (measured K / expected
+  K) must be within 10% of 1.
+- **G2**: unchanged.
+- **G3**: unchanged, with the star and its published ephemeris added.
+
+No threshold for a verdict was changed.
