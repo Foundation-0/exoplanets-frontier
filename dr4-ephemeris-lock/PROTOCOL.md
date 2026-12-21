@@ -111,3 +111,27 @@ The gates become:
 - **G3**: unchanged, with the star and its published ephemeris added.
 
 No threshold for a verdict was changed.
+
+### Amendment 2 (21 December 2026, after the verdicts were computed at commit fc48ff7 + `analyse.py all`, before any eccentricity was fitted)
+
+The mirrored verdicts, meant to count false alarms, are 79 `MIRROR_STAR`, 1 `MIRROR_SUBSTELLAR` and 1
+`MIRROR_STRADDLES`, against 347 `STAR`. By the rule above that would mean about 23% of the `STAR` verdicts are false.
+But noise does not make them: no confirmed planet has one, and half have |S| above 13.
+
+**Hypothesis (post hoc).** A negative K means the star that Gaia measures is in *front* at the dip. The dip is then
+the secondary eclipse of a binary whose primary eclipse is not seen. Santerne et al. (2013) described this false
+positive for transit surveys.
+
+**Prediction, written before looking.** At the two conjunctions the bodies are (1 - e^2)/(1 +/- e sin w) apart, w
+being the argument of periastron of the measured star. Only the secondary eclipse is seen only if it happens at the
+smaller distance, which needs an eccentric orbit with **e sin w < 0**. The same argument gives `STAR` systems the
+opposite tendency, much weaker, because most show both eclipses or have circular orbits.
+
+**Test.** Fit gamma, K, e and w with the period and the time of conjunction fixed. Use the systems where e sin w is
+measured to better than 0.1 (one sigma). Uncertain signs count as neither.
+
+- Supported if, among `MIRROR_STAR` systems with |e sin w| above 2 sigma, at least 90% are negative.
+- Refuted if fewer than 70% are negative. Then the 79 stand as unexplained, and the false-verdict estimate stands.
+
+**A second control.** Every target also gets the ephemeris of another target at random. The verdicts that come out
+count the false alarms from noise, unrelated binaries and pulsation together.
