@@ -41,7 +41,7 @@ def kepler_rv(t, P, T0, K, ecc, om):
     return K * (np.cos(2 * np.arctan2(np.sin(E / 2), q * np.cos(E / 2)) + om) + ecc * np.cos(om))
 
 
-# HAT-P-2 b: e and argument of periastron of the star from Pal et al. 2010 (e = 0.517, omega = 185 deg)
+# Approximate, not taken from a checked source. HAT-P-2 b falls below the S >= 7 cut, so this decides no gate.
 OMEGA = {"HAT-P-2 b": 185.2}
 
 
@@ -54,7 +54,7 @@ def gates(data, d):
             continue
         kp /= 1000.0
         if kp / f["sK"] >= 7:
-            known.append((r["conf"], t, v, e, P, T0, kp, num(r["ecc"]) or 0.0, OMEGA.get(r["conf"], 90.0), num(r["mstar"]), num(r["mpub"]) * orbit.MJ))
+            known.append((r["conf"], t, v, e, P, T0, kp, num(r["ecc"]) or 0.0, OMEGA.get(r["conf"], 90.0), num(r["mstar"]), None))
         if kp < 0.3 and num(r["eKpub"]):
             small.append((f["S"] - kp / f["sK"], f["SC"], f["sK"], r["conf"]))
     S, SC = np.array([s[0] for s in small]), np.array([s[1] for s in small])
