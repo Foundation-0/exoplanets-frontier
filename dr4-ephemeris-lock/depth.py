@@ -1,16 +1,16 @@
-"""Does the companion mass from Gaia predict the depth of the dip? Usage: depth.py EEM_TABLE.txt   (needs numpy)
+"""Does the companion mass from Gaia predict the depth of the dip? Usage: depth.py inputs/dwarf_table.txt   (needs numpy)
 Added after the verdicts were seen, so it is a consistency check and not a registered test.
 Star in front (K > 0): depth = (R2/R1)^2. Star behind (K < 0): the dip is the companion's light vanishing, depth = L2/(L1+L2) in the TESS band.
 R2 and L2 come from m2 through the Pecaut & Mamajek dwarf table (M_T taken as M_Ic = Mv - (V-Ic)); L1 from Tmag and the DR4 parallax. Extinction ignored.
 Both formulas are for a full, central eclipse, so a grazing one may be shallower and nothing should be much deeper."""
 import csv, json, sys
 import numpy as np
-rows = []
+rows, ix = [], {}
 for line in open(sys.argv[1]):
     f = line.split()
     if line.startswith("#SpT") and not rows:
         ix = {k: f.index(k) for k in ("Mv", "V-Ic", "R_Rsun", "Msun")}
-    elif len(f) > 28 and f[0].endswith("V") and not line.startswith("#"):
+    elif ix and len(f) > max(ix.values()) and f[0].endswith("V") and not line.startswith("#"):
         try:
             rows.append([float(f[ix[k]]) for k in ("Msun", "Mv", "V-Ic", "R_Rsun")])
         except ValueError:

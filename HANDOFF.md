@@ -10,6 +10,10 @@ Start with [`dr4-ephemeris-lock/README.md`](dr4-ephemeris-lock/README.md). Open 
 2. **Do not spend telescope time on 9 Platinum and Gold targets** listed in the update to C-08. Hold three more. Do not use `results/platinum_followup_targets.csv` without that update; the file itself is unchanged.
 3. **Test C-10 in the light curves**: Gaia predicts when the unseen primary eclipse would fall. TESS can look for it.
 4. **For `Foundation-0/gaia-dr4`, question A**: 907 confirmed planets without a measured mass now have a star on a circular orbit excluded; 562 stay open. Filter `verdicts.csv` by `conf`, and join `massprov` from `targets.csv`.
+5. **Look at the odd ones**: KOI-1783.01 and TOI-5422 b (confirmed, `NOT_LOCKED`), the six wrong-sign systems with e sin w above 0, and the five planet candidates that DR4 lists as eclipsing binaries at twice the period.
+6. **Pull request #8** lists `TIC 409696823` as a clean survivor. It is a binary by C-09. Its light-curve report needs that note before it is merged.
+
+Nothing stayed behind in the session that made this. The velocities, the catalogue snapshots of that day, the queries and the download tools are in `dr4-ephemeris-lock/`, and the README there gives the commands.
 
 ## 1. The Three Ethos Questions
 

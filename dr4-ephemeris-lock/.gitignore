@@ -1,1 +1,4 @@
 __pycache__/
+inputs/*.csv
+inputs/tap/*.csv
+inputs/tap/*.vot

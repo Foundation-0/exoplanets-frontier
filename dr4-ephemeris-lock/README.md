@@ -51,7 +51,9 @@ I ran that test on 10,072 transit claims around 9,183 stars: NASA's confirmed pl
 | 218169245 | Gold | 14.95 | -24.2 | - | `NOT_LOCKED` |
 | 452780076 | Gold | 22.73 | +7.2 | - | `NOT_LOCKED` |
 
-The other cool candidate named in `CLAIMS.md`, TIC 399695544, is undecided: its velocities are too noisy.
+The other cool candidate named in `CLAIMS.md`, TIC 399695544, is undecided: its velocities are too noisy. Pull request #8
+lists TIC 409696823 as a clean survivor of the light-curve tests. Both can be true: a secondary eclipse can look like a
+clean, flat transit on the right star. The other survivor there, TIC 224279805, passes here (`NO_STAR`).
 
 ## Why believe it
 
@@ -107,25 +109,40 @@ group in [`results/summary.json`](results/summary.json).
 
 ## Reproduce
 
+Everything needed is in this folder. `inputs/` holds the velocities and the catalogue snapshots of 21 December 2026,
+because ExoFOP and the NASA table change daily.
+
 ```bash
-pip install numpy scipy matplotlib pyarrow requests
-python -m unittest test_orbit                                   # recovers planted orbits
-python fetch_rv.py results/targets.csv epochs.csv work/         # 7 minutes; range reads of ESA's bulk files
-python fetch_rv.py results/known.csv epochs_known.csv work2/
-python analyse.py gates epochs.csv epochs_known.csv
-python analyse.py all epochs.csv
-python secondary.py epochs.csv
+pip install numpy scipy matplotlib
+xz -dk inputs/*.xz inputs/tap/*.xz
+python -m unittest test_orbit test_secondary                    # recovers planted orbits
+python analyse.py gates inputs/epochs.csv inputs/epochs_known.csv
+python analyse.py all inputs/epochs.csv
+python secondary.py inputs/epochs.csv                           # about 90 seconds
 python neighbours.py
-python novelty.py EXOFOP_TOI.csv results/dr4_orbits.csv         # EXOFOP_TOI.csv: ExoFOP's TOI table as CSV
+python novelty.py inputs/exofop.csv results/dr4_orbits.csv
 python compare.py results/dr4_orbits.csv ../results/platinum_followup_targets.csv
-python depth.py EEM_dwarf_UBVIJHK_colors_Teff.txt               # Pecaut & Mamajek's table
-python figure.py epochs.csv
+python depth.py inputs/dwarf_table.txt
+python figure.py inputs/epochs.csv
 ```
 
-SHA-256 of the velocities used: `epochs.csv` `7b6bda8548ba66c32be147a9b4a1e679c869adda6e3a620b1253217e39b8a59a`,
-`epochs_known.csv` `cdaef52f632ab58ec9d6ad13663aac87e12ca8c5b0dea99b6def952ca3fb9aee`. ExoFOP changes daily, so
-`already_doubted` can change too. `results/dr4_orbits.csv` and `results/dr4_ebs_near_targets.csv` are extracts of DR4
-tables; the queries are in `queries/`.
+To go further back, or to repeat it with newer catalogues:
+
+| Step | Command |
+|---|---|
+| Fetch today's catalogues | `tools/fetch_inputs.sh NEW_DIR EUMEMIC_DIR` |
+| Rebuild the target list | `python build_targets.py inputs EUMEMIC_DIR` (eumemic/exoplanets at commit `e2eee92`) |
+| Rebuild the known binaries | `python build_known.py EBLM.tex`, from the arXiv source of 1707.07521, then `python tools/match_known.py inputs` |
+| Fetch the velocities | `python fetch_rv.py results/targets.csv epochs.csv work/` (7 minutes; range reads of a 320 GB table; needs pyarrow, requests) |
+| Fetch DR4's own orbits | `python tools/votable.py inputs`, then `python tools/tap.py queries/nss_orbits.adql OUT.csv tg=inputs/tap/tg.vot` |
+| Find the eclipsing binaries near targets | `python tools/near_ebs.py WORK_DIR` |
+
+What we learned about the DR4 archive: anonymous asynchronous jobs are cut off at about 60 seconds, so joins on
+`source_id` work and cone joins do not. DataLink takes about 5 seconds a star. Reading the bulk Parquet files by HTTP
+range is far faster. 256 stars fetched both ways agree in all 7,462 velocities.
+
+SHA-256 of the unpacked velocities: `epochs.csv` `7b6bda8548ba66c32be147a9b4a1e679c869adda6e3a620b1253217e39b8a59a`,
+`epochs_known.csv` `cdaef52f632ab58ec9d6ad13663aac87e12ca8c5b0dea99b6def952ca3fb9aee`.
 
 ## Earlier work
 
