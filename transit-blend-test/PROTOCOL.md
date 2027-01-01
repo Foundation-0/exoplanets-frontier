@@ -81,3 +81,18 @@ The strongest allowed statement is "the resolved-blend hypothesis is rejected". 
   time. eumemic/exoplanets reported similar. So tests B and A for sector 106 are repeats with new code.
 - Sector 105 was not reported in either. It is the only event whose outcome is unknown.
 - Pull request 15 finds no stellar-mass companion at this period in Gaia DR4 velocities (K = 0.06 +/- 0.78 km/s).
+
+## Amendment 1 (1 January 2027, before any dip was measured)
+
+Checking the files for empty frames showed that SPOC set 287 of 425 frames to zero in sector 96 and 339 of 454 in sector 105,
+because of scattered light. In sector 105 that covers the whole dip. The cube timestamps are present, which is why the
+coverage count above missed it.
+
+The raw frames (`ffir`) of those sectors are public. Each pixel's raw-to-calibrated map (a gain and an offset) is fitted on
+the frames SPOC kept, and applied to the zeroed ones. Rules, fixed now:
+
+- The map is accepted only if, on every second good frame held back from the fit, the background-subtracted 3x3 flux of the
+  target has a scatter below 500 ppm around SPOC's own value.
+- Sector 106, where SPOC kept every frame, is rebuilt the same way as a check: map fitted outside the dip only.
+- If the map is rejected, or the sector 105 dip time has an error above 30 minutes, sector 105 counts as **not testable**, and
+  test A rests on sector 106 alone. Sector 106 is not a blind test.
