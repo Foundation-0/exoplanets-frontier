@@ -105,3 +105,25 @@ detector was saturated and the star is not in the data. Sector 105 is **not test
 Rule for every star: an event is used only if at least 80% of its in-dip frames hold data. That drops sectors 96 and 105
 for the candidate and nothing for the controls. Five events remain: sectors 2, 29, 69, 103, 106. Test A becomes: fit
 sectors 2, 29, 69 and 103, predict 106.
+
+## Amendment 2 (1 January 2027, after offsets from a faulty version had been seen)
+
+**Not blind.** A first version of step 4 was run, and its offsets were looked at, for all three stars. It was faulty: the
+fit to the direct image changed its own weights while it ran, so it never moved from its starting point. It gave the
+candidate 11 arcsec in sector 2 and a mean of 2.0 +/- 1.6 arcsec. A first repair was worse, with offsets up to 100 arcsec.
+The faults were then found from the direct images and from planted tests, not from the offsets:
+
+- the star image in TESS is lopsided near the corners of a CCD, and a symmetric profile leaves 10 to 50% of the peak behind;
+- the negative control's field holds a bright source that Gaia DR3 does not list (TIC 10001446717, Tmag 13.8, 50 arcsec
+  from the target, probably a galaxy).
+
+Step 4 is replaced. Stars other than the target are fitted and subtracted from the direct image, with their fluxes free
+within 15% of Gaia's (the extra source: free). Then **the direct image and the lost-light image are fitted in the same way**,
+with the same profile, pixels (within 3.5 of the target) and weights. If the lost light comes from the target, the two
+images are copies of each other and any error in the profile cancels.
+
+Two rules added: an event is used only if its own dip is found at 5 sigma or more (this drops sector 86 of the negative
+control, where scattered light leaves bands across the image), and the error of a mean offset is never smaller than the
+scatter between events implies (already in the first version).
+
+The limits in the table of tests and the gate are unchanged.
