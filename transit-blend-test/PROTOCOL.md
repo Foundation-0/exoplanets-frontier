@@ -96,3 +96,12 @@ the frames SPOC kept, and applied to the zeroed ones. Rules, fixed now:
 - Sector 106, where SPOC kept every frame, is rebuilt the same way as a check: map fitted outside the dip only.
 - If the map is rejected, or the sector 105 dip time has an error above 30 minutes, sector 105 counts as **not testable**, and
   test A rests on sector 106 alone. Sector 106 is not a blind test.
+
+### Outcome of Amendment 1, and the rule that follows
+
+The raw frames cannot be rebuilt either. Across the sector 105 dip the 169 pixels hold 2 to 4 different values, so the
+detector was saturated and the star is not in the data. Sector 105 is **not testable**. Nothing was fitted.
+
+Rule for every star: an event is used only if at least 80% of its in-dip frames hold data. That drops sectors 96 and 105
+for the candidate and nothing for the controls. Five events remain: sectors 2, 29, 69, 103, 106. Test A becomes: fit
+sectors 2, 29, 69 and 103, predict 106.
