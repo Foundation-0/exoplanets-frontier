@@ -47,7 +47,7 @@ The tests were fixed in [`PROTOCOL.md`](PROTOCOL.md) before any pixel was read:
 | Hawthorn et al. 2024, two dip times | 3.0 and 4.0 minutes (error here: 3.3) |
 | SPOC's own report for sectors 29 and 69 | 3.2 and -2.5 minutes; period 1.1 sigma |
 | eumemic/exoplanets, prediction for March 2027 | 1.2 minutes (errors 4.2 and 4.1) |
-| SPOC 2-minute light curves, fitted here | 6.4 minutes in sector 29 (1.1 sigma), -0.6 in sector 69 |
+| SPOC 2-minute light curves, fitted here | 6.5 minutes in sector 29 (1.1 sigma), -0.6 in sector 69 |
 
 They all use the same TESS photons. They test the method, not the sky. NGTS would be an independent telescope.
 
