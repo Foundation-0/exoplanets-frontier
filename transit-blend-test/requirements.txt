@@ -1,0 +1,7 @@
+numpy
+scipy
+astropy
+matplotlib
+# only to fetch the inputs again
+pyarrow
+astropy-healpix
