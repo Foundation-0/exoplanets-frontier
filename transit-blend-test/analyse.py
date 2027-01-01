@@ -197,6 +197,8 @@ def run(name):
         W = np.array([e["d_lc1_err"] ** -2 for e in g])
         return (float(np.average([e["d_lc1"] / e["share1"] for e in g], weights=W)), float(W.sum() ** -0.5)) if g else (np.nan, np.nan)
     odd, even = avg(1), avg(0)
+    dv, dw = np.array([e["d_lc1"] / e["share1"] for e in evs]), np.array([e["d_lc1_err"] ** -2 for e in evs])
+    depth_chi2 = float((dw * (dv - np.average(dv, weights=dw)) ** 2).sum() / (len(evs) - 1))
     # A: leave one out, and the last event from the earlier ones
     n, tc, s = [np.array([e[k] for e in evs], float) for k in ("cycle", "tc", "tc_err")]
     eph = Ephemeris(n, tc, s)
@@ -215,7 +217,7 @@ def run(name):
                            size=float(np.hypot(*m)), sigma_from_target=sigma_from(m, C, np.zeros(2)), scatter_chi2=float(c2)),
                stars_that_could=cand, magnitude_limit=dict(k_max=float(k_max), flux_ratio_needed=float(need), delta_mag_max=float(-2.5 * np.log10(need)),
                                                            delta_mag_total_eclipse=float(-2.5 * np.log10(depth))),
-               aperture=dict(wide_minus_narrow_ppm=cm, err=cs, sigma=cm / cs), odd=odd, even=even, odd_even_sigma=(odd[0] - even[0]) / np.hypot(odd[1], even[1]))
+               aperture=dict(wide_minus_narrow_ppm=cm, err=cs, sigma=cm / cs), odd=odd, even=even, depth_scatter_chi2=depth_chi2, odd_even_sigma=(odd[0] - even[0]) / np.hypot(odd[1], even[1]))
     return res, evs
 
 
@@ -228,7 +230,8 @@ def spoc_check(eph, shape):
         tref = eph(n)[0]
         k = np.abs(r[:, 1] - tref) < 0.6
         e = dict(h=(r[k, 1] - tref) * 24, lc=r[k, 2], exp_h=1 / 6, t_ref=tref, sector=sec, cycle=n)
-        sh = fit_dips([e], shape["width_h"], key="lc")
+        fit_dips([e], shape["width_h"], key="lc")                 # own shape, free time
+        fit_dips([e], shape["width_h"], key="lc", shape=shape)     # depth at the shape found in the full-frame images
         t, f = r[:, 1], r[:, 2].copy()
         f /= np.array([np.median(f[np.abs(t - x) < 0.75]) for x in t])
         half, mask = shape["width_h"] / 48, np.abs(t - tref) > 0.25
@@ -249,9 +252,48 @@ def spoc_check(eph, shape):
                 i = np.argmin(np.abs(box[:, 0] - x))
                 if m % div and abs(box[i, 0] - x) < 0.03:
                     fold[f"P/{div}, {m:+d}"] = [float(x), float(1e6 * box[i, 1])]
-        out[sec] = dict(tc=float(e["tc"]), err=float(e["tc_err"]), depth_ppm=float(sh["depth_ppm"]), box_noise_ppm=float(1e6 * noise),
+        out[sec] = dict(tc=float(e["tc"]), err=float(e["tc_err"]), depth_ppm=float(e["d_lc"]), depth_err=float(e["d_lc_err"]), box_noise_ppm=float(1e6 * noise),
                         deepest_other_btjd=float(box[j, 0]), deepest_other_ppm=float(1e6 * box[j, 1]), at_fractions_of_period=fold)
     return out
+
+
+def phases_covered(eph, width_h):
+    """Share of the orbit for which the two 2-minute sectors would have shown a second dip of the same length."""
+    rows = np.array([[float(x) for x in r.values()] for r in csv.DictReader(open("inputs/spoc_2min_binned.csv"))])
+    ph = np.linspace(0, 1, 2000, endpoint=False)
+    seen = np.zeros(len(ph), bool)
+    for n in (32, 79):
+        for k in (-1, 0):
+            x = eph(n)[0] + (ph + k) * eph.p
+            c = np.searchsorted(rows[:, 1], x + width_h / 48) - np.searchsorted(rows[:, 1], x - width_h / 48)
+            seen |= c > 0.7 * width_h * 6
+    return float(seen.mean())
+
+
+def published(eph, evs):
+    """This work against published times and ephemerides; the comparison is made at the next dips of 2027."""
+    L = json.load(open("inputs/published.json"))
+    got = {e["cycle"]: (e["tc"], e["tc_err"]) for e in evs}
+    out = dict(events=[dict(cycle=x["cycle"], minus_this_work_min=(x["t"] - got[x["cycle"]][0]) * 1440, err_min=1440 * np.hypot(got[x["cycle"]][1], x["err"] or 0),
+                            source=x["source"].split(",")[0]) for x in L["events_btjd_tdb"]], at_cycle_135=[])
+    here, err = eph(135)
+    for x in L["ephemerides"]:
+        n = round((x["t_ref_btjd"] - eph(0)[0]) / eph.p)
+        t = x["t_ref_btjd"] + (135 - n) * x["p"]
+        e = None if x["p_err"] is None else float(np.hypot(x["err_ref_min"], (135 - n) * x["p_err"] * 1440))
+        out["at_cycle_135"].append(dict(name=x["name"], minus_this_work_min=float((t - here) * 1440), their_err_min=e, our_err_min=float(err * 1440)))
+    d = L["spoc_dv"]
+    out["spoc_period_sigma"] = float((d["period_over_47"] - eph.p) / np.hypot(d["period_over_47_err"], eph.cov[1, 1] ** .5))
+    return out
+
+
+def density(p, width_h, depth, m=0.99, r=1.198):
+    """Is the dip as long as it should be if it happens on this star? TIC mass and radius, circular orbit."""
+    a, k = 4.2083 * (m / r ** 3) ** (1 / 3) * p ** (2 / 3), np.sqrt(depth)
+    longest = p * 24 / np.pi * np.arcsin((1 + k) / a)
+    b = np.sqrt(max(0, (1 + k) ** 2 - (a * np.sin(np.pi * width_h / 24 / p)) ** 2))
+    ingress = (1 - np.sqrt(((1 - k) ** 2 - b ** 2) / ((1 + k) ** 2 - b ** 2))) / 2
+    return dict(a_over_r=float(a), longest_possible_h=float(longest), impact_parameter=float(b), ingress_frac_expected=float(ingress))
 
 
 def velocity(name, eph, mstar):
@@ -268,6 +310,24 @@ def velocity(name, eph, mstar):
     for _ in range(100):
         m = kmax / 212.9 * eph.p ** (1 / 3) * (mstar + m) ** (2 / 3)
     return dict(n=len(t), K_kms=float(K), err=float(sK), companion_mass_max_mjup=float(m / 9.5458e-4))
+
+
+def verdicts(R):
+    """The table in PROTOCOL.md, applied by rule."""
+    def three(s, lo=3, hi=5):
+        return "pass" if abs(s) <= lo else "falsified" if abs(s) > hi else "undecided"
+    c, p, b = R["candidate"], R["planet"], R["blend"]
+    named = next(x for x in b["stars_that_could"] if x["source_id"] == "2293014800894828032")
+    gate = p["offset"]["sigma_from_target"] <= 3 and b["offset"]["sigma_from_target"] > 3 and named["sigma"] < b["offset"]["sigma_from_target"]
+    near = min(x["sigma"] for x in c["stars_that_could"])
+    at_half = [v[1] / s["box_noise_ppm"] for s in c["spoc_2min"].values() for k, v in s["at_fractions_of_period"].items() if k.startswith("P/2")]
+    return dict(gate=dict(passed=bool(gate), planet_sigma_from_star=p["offset"]["sigma_from_target"], blend_sigma_from_target=b["offset"]["sigma_from_target"],
+                          blend_sigma_from_named_star=named["sigma"]),
+                A_timing=three(c["leave_one_out"][-1]["sigma"]),
+                B_position="no verdict" if not gate else "pass" if c["offset"]["sigma_from_target"] <= 3 and near > 5 else "undecided",
+                C_aperture=three(c["aperture"]["sigma"]),
+                D_brightness="pass" if not any(x["bright_enough_for_shape"] and x["sigma"] <= 5 for x in c["stars_that_could"]) else "undecided",
+                E_odd_even=three(c["odd_even_sigma"]), E_half_phase="pass" if max(at_half) <= 3 else "undecided")
 
 
 if __name__ == "__main__":
@@ -287,7 +347,11 @@ if __name__ == "__main__":
         E = Ephemeris([e["cycle"] for e in evs], [e["tc"] for e in evs], [e["tc_err"] for e in evs])
         if name == "candidate":
             R[name]["spoc_2min"] = spoc_check(E, R[name]["shape"])
+            R[name]["phases_covered_2min"] = phases_covered(E, R[name]["shape"]["width_h"])
+            R[name]["published"] = published(E, evs)
+            R[name]["duration_check"] = density(E.p, R[name]["shape"]["width_h"], R[name]["depth_on_target_ppm"] * 1e-6)
         R[name]["gaia_dr4_velocity"] = velocity(name, E, 0.99)
+    R["verdicts"] = verdicts(R)
     json.dump(R, open("results/results.json", "w"), indent=1)
     with open("results/events.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)

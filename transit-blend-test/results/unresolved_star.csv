@@ -1,0 +1,9 @@
+companion,mass_msun,teff,delta_mag_tess,allowed_by_ingress,eclipse_depth_of_companion,depth_g_ppm,depth_z_ppm,z_minus_g_ppm,error_needed_for_5sigma_ppm
+G8V,0.94,5480,0.66,True,0.02,7344,7584,239,48
+K0V,0.88,5270,1.07,True,0.03,6877,7672,794,159
+K2V,0.82,5100,1.28,True,0.03,6460,7756,1296,259
+K4V,0.73,4600,1.91,True,0.05,5090,8085,2995,599
+K5V,0.7,4440,2.11,True,0.06,4638,8219,3580,716
+K7V,0.64,4050,2.77,True,0.10,3539,8631,5092,1018
+M0V,0.57,3850,3.18,False,0.15,3011,8894,5883,1177
+M2V,0.44,3560,4.20,False,0.37,2298,9366,7067,1413
