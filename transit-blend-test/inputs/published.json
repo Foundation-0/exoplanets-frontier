@@ -1,0 +1,14 @@
+{
+ "note": "Published or previously posted times for TIC 224279805. All come from the same TESS photons as this work, so they check the method, not the sky.",
+ "events_btjd_tdb": [
+  {"cycle": 0, "t": 1369.72941, "err": null, "source": "Hawthorn et al. 2024, MNRAS 528, 1841, Table A (values as quoted in pull request 15, comment of 22 December 2026)"},
+  {"cycle": 32, "t": 2105.21571, "err": null, "source": "Hawthorn et al. 2024, same table"},
+  {"cycle": 32, "t": 2105.215098, "err": 0.0021416636, "source": "SPOC data validation report, sectors 1-69, planet candidate 1 (MAST public S3: tess2018206190142-s0001-s0069-0000000224279805-00810_dvr.xml), all-transits fit"},
+  {"cycle": 79, "t": 3185.474237, "err": 0.0019794218, "source": "same report, even-transits fit"}
+ ],
+ "ephemerides": [
+  {"name": "eumemic/exoplanets e2eee92, candidates/ephemerides.csv", "t_ref_btjd": 2886.67899, "err_ref_min": 2.3, "p": 22.9841668, "p_err": 3.6e-05},
+  {"name": "pull request 8, verified_cool_survivors.csv", "t_ref_btjd": 1369.72101, "err_ref_min": null, "p": 22.9841892, "p_err": null}
+ ],
+ "spoc_dv": {"period_over_47": 22.9842352, "period_over_47_err": 6.15e-05, "depth_ppm": 8032, "depth_err": 242, "centroid_offset_arcsec": 1.81, "centroid_offset_err": 3.05}
+}
