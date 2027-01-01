@@ -10,6 +10,7 @@ Every method, verified claim, falsified hypothesis, and reusable module is captu
 - **[`CLAIMS.md`](CLAIMS.md)**: Numbered epistemic ledger (`C-01` through `C-06+`) tagged `VERIFIED`, `FALSIFIED`, `CONJECTURE`, or `KNOWN` with explicit falsifiers and SHA-256 certificate pins.
 - **[`HANDOFF.md`](HANDOFF.md)**: Cross-repository handoff guide connecting our data products and code directly to `Foundation-0/gaia-dr4` (ahead of the 25 Nov 2026 ESA archive maintenance window), `Foundation-0/lost-eclipses`, `Foundation-0/certified-orbits`, and `eumemic/exoplanets`.
 - **[`CHANGELOG.md`](CHANGELOG.md)**: Chronological record of campaigns, bug fixes, and empirical milestones.
+- **[`docs/`](docs/README.md)**: Static public showcase (sky map and candidate ledger) built from `results/`, with GitHub Pages setup steps. Not live until an admin turns Pages on.
 - **Empirical Ledgers & Certificates (`results/`)**:
   - [`results/CONVERGENCE_REPORT.md`](results/CONVERGENCE_REPORT.md) & [`results/convergence_certificates.json`](results/convergence_certificates.json): Phase 2 benchmark recovery, scrambled null test, 8-year S1-S107 wide-window ephemeris/TTV audit, multi-sector WCS + Gaia DR3 blend localization, and de-spotted M-dwarf residual planet search.
   - [`results/DISCOVERIES.md`](results/DISCOVERIES.md) & [`results/blind_verification_s106_s107.csv`](results/blind_verification_s106_s107.csv): Out-of-sample Sector 106 and 107 blind test of 39 `v3.0` candidate-sector pairs (`22 CONFIRMED_ON_SCHEDULE`, `0 NON_DETECTION_4SIGMA`; reported in `eumemic/exoplanets#20`).
