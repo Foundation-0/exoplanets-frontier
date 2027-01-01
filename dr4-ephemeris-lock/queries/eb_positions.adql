@@ -1,0 +1,1 @@
+SELECT t.source_id, g.ra, g.dec, g.phot_g_mean_mag FROM tap_upload.eb t JOIN gaiadr4.gaia_source g ON g.source_id=t.source_id

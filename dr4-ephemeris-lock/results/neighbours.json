@@ -1,0 +1,19 @@
+{
+ "targets": 14371,
+ "eb_target_pairs": 1451,
+ "matches": 388,
+ "chance_mean": 0.23,
+ "chance_max": 3,
+ "on_target": 7,
+ "by_label": {
+  "eumemic likely nearby FP": 85,
+  "eumemic likely EB": 75,
+  "eumemic C": 10,
+  "eumemic N": 1,
+  "eumemic S": 1,
+  "eumemic none": 1,
+  "TOI FA": 1,
+  "TOI FP": 204,
+  "TOI PC": 10
+ }
+}

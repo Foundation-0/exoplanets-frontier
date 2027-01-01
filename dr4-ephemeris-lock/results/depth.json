@@ -1,0 +1,34 @@
+{
+ "table_mass_range": [
+  0.075,
+  1.98
+ ],
+ "MIRROR_STAR if_behind_ppm": {
+  "n": 73,
+  "median_observed_over_predicted": 0.444,
+  "scatter_dex": 0.535,
+  "rank_correlation": 0.377,
+  "deeper_than_1p5x_predicted": 7
+ },
+ "MIRROR_STAR if_in_front_ppm": {
+  "n": 73,
+  "median_observed_over_predicted": 0.055,
+  "scatter_dex": 0.401,
+  "rank_correlation": 0.381,
+  "deeper_than_1p5x_predicted": 0
+ },
+ "STAR if_behind_ppm": {
+  "n": 313,
+  "median_observed_over_predicted": 5.383,
+  "scatter_dex": 1.002,
+  "rank_correlation": -0.055,
+  "deeper_than_1p5x_predicted": 202
+ },
+ "STAR if_in_front_ppm": {
+  "n": 313,
+  "median_observed_over_predicted": 0.384,
+  "scatter_dex": 0.681,
+  "rank_correlation": -0.027,
+  "deeper_than_1p5x_predicted": 5
+ }
+}

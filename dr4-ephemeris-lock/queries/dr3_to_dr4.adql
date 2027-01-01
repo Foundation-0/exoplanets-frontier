@@ -1,0 +1,2 @@
+SELECT t.id AS dr3, b.angular_distance AS d34, b.magnitude_difference AS m34, b.probable_match, g.source_id, g.ra, g.dec, g.phot_g_mean_mag, g.external_apparent_grvs, g.rv_nb_transits, g.radial_velocity, g.radial_velocity_error, g.rv_assumed_sb2, g.fraction_double_lined, g.has_systemic_rv, g.ruwe, g.parallax, g.pmra, g.pmdec, g.bp_rp
+FROM tap_upload.dr3 t JOIN gaiadr4.dr3_neighbourhood b ON b.dr3_source_id=t.id JOIN gaiadr4.gaia_source g ON g.source_id=b.source_id

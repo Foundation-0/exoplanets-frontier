@@ -1,0 +1,2 @@
+SELECT n.source_id, n.solution_type, n.period, n.period_error, n.semi_amplitude_primary, n.semi_amplitude_primary_error, n.eccentricity, n.t_periastron, n.arg_periastron, n.inclination, n.significance, n.efficiency, n.flags, n.gof, n.conf_spectro_period, n.eclipse_time_primary, m.m1, m.m2, m.m2_lower, m.m2_upper, m.combination_method, m.fluxratio
+FROM tap_upload.tg t JOIN gaiadr4.nss_two_body_orbit n ON n.source_id=t.source_id LEFT JOIN gaiadr4.nss_masses m ON m.source_id=n.source_id

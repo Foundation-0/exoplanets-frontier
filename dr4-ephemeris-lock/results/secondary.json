@@ -1,0 +1,29 @@
+{
+ "MIRROR_STAR": {
+  "fitted": 79,
+  "measured": 62,
+  "significant": 52,
+  "negative": 46,
+  "positive": 6,
+  "median_ecc": 0.2878,
+  "median_esinw": -0.2362
+ },
+ "STAR": {
+  "fitted": 344,
+  "measured": 219,
+  "significant": 56,
+  "negative": 17,
+  "positive": 39,
+  "median_ecc": 0.06317,
+  "median_esinw": 0.01365
+ },
+ "swapped": {
+  "n": 9956,
+  "UNINFORMATIVE": 2953,
+  "PLANET_MASS": 2447,
+  "NO_STAR": 3819,
+  "NO_HOST_MASS": 729,
+  "BINARY_2P": 2,
+  "NOT_LOCKED": 6
+ }
+}

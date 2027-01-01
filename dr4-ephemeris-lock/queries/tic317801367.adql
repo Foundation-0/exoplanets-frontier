@@ -1,0 +1,1 @@
+SELECT g.source_id, g.ra, g.dec, g.phot_g_mean_mag, g.external_apparent_grvs, n.dr2_source_id FROM gaiadr3.dr2_neighbourhood n JOIN gaiadr4.dr3_neighbourhood b ON b.dr3_source_id=n.dr3_source_id JOIN gaiadr4.gaia_source g ON g.source_id=b.source_id WHERE n.dr2_source_id=2991678303464551808
