@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><meta charset="utf-8"><title>Share image source</title>
+<link rel="stylesheet" href="/exoplanets-frontier/assets/site.css">
+<style>
+body{width:1200px;height:630px;overflow:hidden;position:relative}
+.t{position:absolute;left:60px;top:52px;width:500px}
+h1{font-size:62px;line-height:1.02}
+.b{position:absolute;left:60px;bottom:46px;font-size:23px;font-weight:700;font-stretch:108%}
+canvas{position:absolute;width:620px;height:620px}
+#n{left:585px;top:-270px}#s{left:745px;top:212px}
+</style>
+<canvas id="n"></canvas><canvas id="s"></canvas>
+<div class="t"><h1>Every dot is a star that dimmed. None is confirmed here as a planet.</h1></div>
+<div class="b">Exoplanets Frontier</div>
+<script src="/exoplanets-frontier/assets/sky.js"></script>
+<script>
+Promise.all([fetch("/exoplanets-frontier/assets/sky.json").then(r=>r.json()),document.fonts.load("600 20px Archivo")]).then(([d])=>{
+  Sky.draw(document.getElementById("n"),d,{south:false,layer:"all",labels:false,dpr:2});
+  Sky.draw(document.getElementById("s"),d,{south:true,layer:"all",labels:false,dpr:2});
+  document.body.dataset.ready="1";});
+</script></html>
